@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Drip Luxury</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: black;
+  color: gold;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* SCHERMATA INIZIALE */
+h1 {
+  font-size: 64px;
+  letter-spacing: 4px;
+}
+
+/* MODALITÀ SCARY */
+.scary {
+  background: radial-gradient(circle at center, #2b0000, #000);
+  color: red;
+  font-family: "Courier New", monospace;
+}
+
+/* GLITCH */
+.glitch {
+  animation: glitch 0.12s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); opacity: 1; }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); opacity: 0.8; }
+  60% { transform: translate(-1px, -1px); }
+  80% { transform: translate(1px, 1px); }
+  100% { transform: translate(0); opacity: 1; }
+}
+
+/* FLICKER */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.flicker {
+  animation: flicker 0.2s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<h1>DRIP LUXURY 💎</h1>
+<p>Loading exclusive items...</p>
+
+<script>
+  // DOPO 3 SECONDI → SCHERMATA HORROR
+  setTimeout(() => {
+    document.body.classList.add("scary");
+    document.body.innerHTML = `
+      <h1 class="glitch flicker">POSIZIONE RILEVATA</h1>
+      <h2 class="glitch">FLERO</h2>
+      <p>Connessione stabilita...</p>
+    `;
+
+    // DOPO ALTRI 4 SECONDI → REDIRECT ASSURDO
+    setTimeout(() => {
+      window.location.href =
+        "https://www.amazon.it/s?k=anatre+di+gomma";
+    }, 4000);
+
+  }, 3000);
+</script>
+
+</body>
+</html>
+
+
+
